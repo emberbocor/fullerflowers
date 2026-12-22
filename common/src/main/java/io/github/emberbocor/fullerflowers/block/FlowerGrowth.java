@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
@@ -94,7 +94,7 @@ public final class FlowerGrowth {
     /**
      * After a successful placement on the server: when the placed flower went into a cluster, sends the vanilla place
      * sound to the placing player, who predicted nothing. Others already hear it from BlockItem, which skips the placer.
-     * NeoForge deprecates BlockState.getSoundType() for its positional variant, which gives the same for clusters.
+     * NeoForge deprecates BlockState.getSounds(level) for its positional variant, which gives the same for clusters.
      */
     @SuppressWarnings("deprecation")
     public static void playAddedSound(Block flower, BlockPlaceContext context) {
@@ -106,10 +106,10 @@ public final class FlowerGrowth {
         if (!(state.getBlock() instanceof FlowerClusterBlock cluster) || cluster.flower() != flower) {
             return;
         }
-        SoundType sound = state.getSoundType();
-        player.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound.getPlaceSound()),
-                SoundSource.BLOCKS, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, (sound.getVolume() + 1.0F) / 2.0F,
-                sound.getPitch() * 0.8F, level.getRandom().nextLong()));
+        BlockSoundSet sounds = state.getSounds(level);
+        sounds.placeSound().ifPresent(sound -> player.connection.send(new ClientboundSoundPacket(sound,
+                SoundSource.BLOCKS, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, (sounds.volume() + 1.0F) / 2.0F,
+                sounds.pitch() * 0.8F, level.getRandom().nextLong())));
     }
 
     /**

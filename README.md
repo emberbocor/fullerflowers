@@ -49,12 +49,12 @@ Available for NeoForge, Forge and Fabric.
 
 | | NeoForge | Forge | Fabric |
 |---|---|---|---|
-| Minecraft | 26.3 | 26.3 | 26.3 |
-| Loader | NeoForge 26.3.0.0-beta or newer | Forge 66.0.2 or newer | Fabric Loader 0.19.3 or newer |
-| Other | | | Fabric API 0.160.5+26.3 or newer for Minecraft 26.3 |
-| Jar | `fullerflowers-neoforge-26.3-<version>.jar` | `fullerflowers-forge-26.3-<version>.jar` | `fullerflowers-fabric-26.3-<version>.jar` |
+| Minecraft | 26.4–26.4.1 | 26.4–26.4.1 | 26.4–26.4.1 |
+| Loader | NeoForge 26.4.0.0-beta or newer for your Minecraft version | Forge 67.0.0 (26.4) or 68.0.0 (26.4.1) or newer for that Minecraft version | Fabric Loader 0.20.0 or newer |
+| Other | | | Fabric API 0.169.2+26.4 or newer for Minecraft 26.4–26.4.1 |
+| Jar | `fullerflowers-neoforge-26.4-26.4.1-<version>.jar` | `fullerflowers-forge-26.4-26.4.1-<version>.jar` | `fullerflowers-fabric-26.4-26.4.1-<version>.jar` |
 
-On Minecraft 26.3, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your loader.
+On Minecraft 26.4–26.4.1, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your loader.
 
 The Fabric jar bundles [NightConfig](https://github.com/TheElectronWill/night-config) (core and toml, LGPL-3.0) to read the TOML config. NeoForge and Forge already ship it.
 
