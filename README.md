@@ -62,7 +62,7 @@ The Fabric jar bundles [NightConfig](https://github.com/TheElectronWill/night-co
 
 Install the mod on the server and on every client. The clusters are new blocks, so a client needs the mod to know them:
 
-- **NeoForge, Forge and Fabric:** a client with the loader but without the mod cannot join a server that has it; the loader refuses it and lists what is missing.
+- **NeoForge, Forge and Fabric:** a client with the loader but without the mod cannot join a server that has it; the loader refuses it. NeoForge and Fabric show what is missing; Forge only shows a registry error and lists the missing blocks in the client log.
 - **Vanilla clients** can connect to NeoForge and Forge servers, but are disconnected with a network error as soon as a cluster comes into view. Fabric servers refuse them when they join, because Fabric API is required on the client.
 - **Forge:** the server list shows the server as incompatible for a client without the mod.
 
@@ -108,7 +108,7 @@ Clusters and pots with several flowers are blocks of this mod. Without the mod, 
 
 - **Placing Dispensers:** a dispenser placing a flower in front of a cluster of the same flower that is not full adds the flower to it, like a player does. In front of a single flower of the same kind, Placing Dispensers keeps the flower in the dispenser, as it does for every block that is already there.
 - **Ranching Dispensers:** works as is. Dispensing bone meal is vanilla behavior, which Fuller Flowers handles itself.
-- **Bone meal events:** on NeoForge and Forge, bone meal used on flowers and clusters still goes through the loader's bone meal event, so mods that block or change bone meal keep working.
+- **Bone meal events:** on NeoForge and Forge, bone meal used on flowers and clusters still goes through the loader's bone meal event, so mods that block or change bone meal keep working. The exception is bone meal from dispensers on Forge: Forge itself fires no event for it, for vanilla plants either.
 - **Resource packs:** clusters and pots use the vanilla flower and flower pot textures and models, so packs that change them change the clusters too.
 
 ## Building from source
