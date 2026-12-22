@@ -25,6 +25,7 @@
         "angle": 45,
         "rescale": true
       },
+      "shade_direction_override": "up",
       "faces": {
         "north": {
           "uv": [
@@ -67,6 +68,7 @@
         "angle": 45,
         "rescale": true
       },
+      "shade_direction_override": "up",
       "faces": {
         "west": {
           "uv": [
@@ -108,6 +110,7 @@
         "axis": "y",
         "angle": -22.5
       },
+      "shade_direction_override": "up",
       "faces": {
         "north": {
           "uv": [
@@ -149,6 +152,7 @@
         "axis": "y",
         "angle": -22.5
       },
+      "shade_direction_override": "up",
       "faces": {
         "west": {
           "uv": [
@@ -190,6 +194,7 @@
         "axis": "y",
         "angle": 22.5
       },
+      "shade_direction_override": "up",
       "faces": {
         "north": {
           "uv": [
@@ -231,6 +236,7 @@
         "axis": "y",
         "angle": 22.5
       },
+      "shade_direction_override": "up",
       "faces": {
         "west": {
           "uv": [
